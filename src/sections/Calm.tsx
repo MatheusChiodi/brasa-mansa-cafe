@@ -37,7 +37,7 @@ export const House = ({ live }: SectionProps) => {
       <div className="house-copy">
         <h2 id="casa-titulo">Uma torradeira e uma janela para o nascente</h2>
         <div className="house-text">
-          <p>A casa cabe em duas frases. No fundo fica a torradeira, que faz cinco quilos por vez. Na frente fica uma mesa comprida de madeira, e o sol bate nela até as dez.</p>
+          <p>No fundo fica a torradeira, que faz cinco quilos por vez. Na frente, uma mesa comprida de madeira onde o sol bate até as dez.</p>
           <p>Torramos às terças e sextas, de manhã. Quem chega cedo ouve o estalo do grão e pode levar café daquele dia. Ele fica melhor depois de quatro dias de descanso, e a data vai escrita no pacote.</p>
         </div>
       </div>

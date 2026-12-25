@@ -18,15 +18,15 @@ const mark = (size) => `<svg width="${size}" viewBox="0 0 64 64" fill="#fff"><pa
 
 const bag = (name, roast, notes) => `<style>${css}
 body{width:1536px;height:1280px}
-.f{position:absolute;left:77px;width:614px;top:250px;height:1030px;padding:64px 50px 0;text-align:left}
+.f{position:absolute;left:77px;width:614px;top:250px;height:1030px;padding:44px 50px 0;text-align:left}
 h1{font-size:152px;line-height:.8;letter-spacing:-.02em}
 h2{font-size:104px;line-height:.9;margin-top:74px;color:#000}
 .b{position:absolute;left:0;right:0;top:470px;height:330px;background:#fff;padding:38px 50px;color:#000}
 .b h2{margin:0}
 p{font:600 34px/1.25 F;color:#000;margin-top:12px}
 .g{position:absolute;left:50px;right:50px;bottom:78px;font:600 34px/1.2 F;color:#fff;display:flex;justify-content:space-between}
-.m{position:absolute;right:44px;top:66px}
-</style><div class="f"><h1>Brasa<br>Mansa</h1><div class="m">${mark(118)}</div>
+.m{height:104px}
+</style><div class="f"><div class="m">${mark(92)}</div><h1>Brasa<br>Mansa</h1>
 <div class="b"><h2>${name}</h2><p>${roast}<br>${notes}</p></div>
 <div class="g"><span>Café torrado<br>em fogo baixo</span><span style="text-align:right">250 g<br>em grãos</span></div></div>`;
 

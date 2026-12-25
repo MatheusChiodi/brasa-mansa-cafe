@@ -54,7 +54,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .hero-copy { position: absolute; left: var(--gutter); top: clamp(5.6rem, 15vh, 10rem); color: var(--areia); }
 h1 { font-size: clamp(4rem, min(13.2vw, 27vh), 14.5rem); max-width: 5.6em; letter-spacing: -0.03em; }
-.hero-copy p { margin-top: clamp(1rem, 3vh, 2rem); max-width: 25rem; font-size: clamp(1.06rem, 1.35vw, 1.3rem); }
+.hero-copy p { margin-top: clamp(1.4rem, 4.6vh, 3rem); max-width: 25rem; font-size: clamp(1.06rem, 1.35vw, 1.3rem); }
 
 .roast-copy, .pour-copy { position: absolute; left: var(--gutter); top: 0; bottom: 0; width: min(37rem, 44vw); display: flex; flex-direction: column; justify-content: center; color: var(--areia); }
 .roast h2 { font-size: clamp(1.6rem, 2.4vw, 2.3rem); }
@@ -198,6 +198,11 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; }
   .hero-copy { right: var(--gutter); top: 5.4rem; }
   .hero-copy p { max-width: 24rem; }
   .roast-copy, .pour-copy, .grind-copy { left: var(--gutter); right: var(--gutter); width: auto; }
+  [data-mode='live'] .roast .pin::before { background: linear-gradient(rgb(26 10 5 / 0.78), rgb(26 10 5 / 0.62) 32%, transparent 50%); mask-image: none; }
+  [data-mode='live'] :is(.grind, .pour) .pin::before { background: linear-gradient(0deg, rgb(26 10 5 / 0.82), rgb(26 10 5 / 0.7) 34%, transparent 56%); transform: none; mask-image: none; }
+  [data-mode='live'] .hero .pin::before { display: none; }
+  .brand { font-size: 1.22rem; }
+  .brand svg { width: 1.8rem; }
   .roast-copy { justify-content: flex-start; padding-top: clamp(1.4rem, 6svh, 4rem); }
   .dial { font-size: clamp(5rem, 25vw, 12rem); }
   .steps p, .grind-copy p, .pour-copy p { max-width: 30rem; }

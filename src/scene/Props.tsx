@@ -74,7 +74,7 @@ const Sack = ({ beans }: { beans: THREE.Material }) => {
     return new THREE.Vector3(Math.cos(angle) * r + (random() - 0.5) * 0.4, 10.4 + 1.5 * (1 - (r / 9) ** 2) + (random() - 0.5) * 0.4, Math.sin(angle) * r + (random() - 0.5) * 0.4);
   }, []);
   return (
-    <group position={[-27, 0, -19]} rotation={[0, 0.2, 0]}>
+    <group position={[-25, 0, -19]} rotation={[0, 0.55, 0]}>
       <mesh geometry={geometry} material={material} castShadow receiveShadow />
       <mesh position={[0, 10.1, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[9.6, 40]} />

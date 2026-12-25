@@ -70,11 +70,11 @@ export const useBeanMaterial = () => {
         ${noiseGlsl}
         vec3 s2l(vec3 c){return pow(c, vec3(2.2));}
         vec3 roastRamp(float t){
-          vec3 c = s2l(vec3(.56,.60,.40));
-          c = mix(c, s2l(vec3(.78,.64,.33)), smoothstep(.06,.27,t));
-          c = mix(c, s2l(vec3(.66,.42,.21)), smoothstep(.28,.48,t));
-          c = mix(c, s2l(vec3(.45,.255,.135)), smoothstep(.48,.68,t));
-          c = mix(c, s2l(vec3(.30,.165,.095)), smoothstep(.68,.86,t));
+          vec3 c = s2l(vec3(.55,.585,.42));
+          c = mix(c, s2l(vec3(.72,.59,.34)), smoothstep(.06,.27,t));
+          c = mix(c, s2l(vec3(.49,.345,.225)), smoothstep(.26,.44,t));
+          c = mix(c, s2l(vec3(.385,.245,.155)), smoothstep(.43,.62,t));
+          c = mix(c, s2l(vec3(.30,.165,.095)), smoothstep(.62,.84,t));
           return mix(c, s2l(vec3(.235,.135,.088)), smoothstep(.86,1.,t)); }`,
       fragment: {
         map_fragment: /* glsl */ `

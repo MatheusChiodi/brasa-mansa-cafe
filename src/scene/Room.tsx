@@ -53,7 +53,7 @@ export const Light = () => {
     const roast = beats.roast();
     const j = journey.value;
     if (sun.current) sun.current.intensity = 5.2 - 2.2 * Math.sin(Math.min(1, ramp(1.2, 2.0)) * Math.PI) - 0.8 * ramp(2.6, 3.1) * (1 - ramp(3.9, 4.3));
-    if (ember.current) ember.current.intensity = 5.5 * Math.sin(roast * Math.PI) ** 1.2;
+    if (ember.current) ember.current.intensity = 2.4 * Math.sin(roast * Math.PI) ** 1.2;
     scene.environmentIntensity = 1.0 - 0.5 * ramp(1.1, 1.6) * (1 - ramp(3.8, 4.4));
     // Shadows only need a new pass while something is moving.
     const state = [Math.min(3, journey.intro).toFixed(2), beats.secondPour().toFixed(4), roast.toFixed(3), beats.grind().toFixed(3), beats.pour().toFixed(3), j > 5.9].join();
@@ -129,7 +129,7 @@ export const Wall = () => {
 
 /** x, z, radius, height of the things standing on the table; darkens the wood under them. */
 const contacts: [number, number, number, number][] = [
-  [-27, -19, 10.5, 1], [30, -2, 4.6, 0.9], [46, 4, 4.6, 0.9], [61, -8, 5.2, 1],
+  [-25, -19, 10.5, 1], [30, -2, 4.6, 0.9], [46, 4, 4.6, 0.9], [61, -8, 5.2, 1],
 ];
 
 export const Table = ({ spill }: { spill: Spill }) => {
@@ -189,7 +189,7 @@ export const Table = ({ spill }: { spill: Spill }) => {
   }, [map, normalMap, roughnessMap, fibre, stain]);
 
   const geometry = useMemo(() => {
-    const g = new THREE.PlaneGeometry(320, 110).rotateX(-Math.PI / 2).translate(16, 0, 11);
+    const g = new THREE.PlaneGeometry(320, 240).rotateX(-Math.PI / 2).translate(16, 0, 76);
     const position = g.getAttribute('position');
     const uv = g.getAttribute('uv');
     for (let i = 0; i < position.count; i++) uv.setXY(i, position.getX(i) / 64 + 0.18, -position.getZ(i) / 64 + 0.36);

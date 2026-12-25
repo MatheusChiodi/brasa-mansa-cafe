@@ -144,8 +144,8 @@ def crema():
     big = noise(n, 1, 1, 3.4)
     a = noise(n, 44, 44)
     b = noise(n, 44, 44)
-    sx, sy = (x + a * 34).astype(int) % n, (y + b * 34).astype(int) % n
-    streaks = noise(n, 30, 4)[sy, sx]
+    sx, sy = (x + a * 52).astype(int) % n, (y + b * 52).astype(int) % n
+    streaks = noise(n, 26, 11)[sy, sx]
     fine = noise(n, 1.4, 1.4)
     pts = rng.uniform(0, n, (9000, 2))
     size = rng.lognormal(np.log(2.4), 0.5, len(pts)).clip(1, 11)
@@ -155,7 +155,7 @@ def crema():
     d, i = tree.query(np.stack([x, y], -1).reshape(-1, 2), k=4, workers=-1)
     dome = np.sqrt(np.clip(1 - (d / size[i]) ** 2, 0, 1)).max(1).reshape(n, n)
     rad = np.hypot(x - n / 2, y - n / 2) / (n / 2)
-    tone = 0.5 + 0.13 * streaks + 0.10 * big + 0.03 * fine - 0.10 * dome
+    tone = 0.5 + 0.09 * streaks + 0.10 * big + 0.05 * fine - 0.10 * dome
     order = 0.5 + 0.22 * big + 0.10 * streaks - 0.55 * smooth(0.45, 1.0, rad) + 0.18
     save("crema", np.stack([tone, order, dome * 0.8 + 0.1 + fine * 0.02], -1))
 

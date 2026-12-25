@@ -5,7 +5,7 @@ from mathutils import Quaternion
 
 from common import out, reset, to_blender
 
-COUNT, FIRST, FPS, FRAMES = 300, 150, 60, 330
+COUNT, FIRST, FPS, FRAMES = 300, 150, 60, 345
 
 
 def hull():
@@ -61,7 +61,7 @@ for i in range(COUNT):
     a = slot * 1.0472 + layer * 0.5 + rng.uniform(-0.1, 0.1)
     r = 0 if slot == 6 else 1.45 + rng.uniform(-0.05, 0.05)
     centre = (0.8, -0.3) if second else (-0.5, 0.3)
-    obj.location = (centre[0] + r * np.cos(a), centre[1] + r * np.sin(a), (19 if second else 17) + layer * 1.3)
+    obj.location = (centre[0] + r * np.cos(a), centre[1] + r * np.sin(a), (50 if second else 17) + layer * 1.3)
     obj.scale = (size,) * 3
     obj.rotation_mode = "QUATERNION"
     q = rng.normal(size=4)

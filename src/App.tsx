@@ -40,7 +40,7 @@ export const App = () => {
       setOrdering(near.size > 0);
     }, { rootMargin: '0px 0px -12% 0px' });
     footerWatch.observe(footer);
-    for (const block of [order, footer, document.querySelector('.visit')]) if (block) orderWatch.observe(block);
+    for (const block of [order, footer, document.querySelector('.visit'), window.matchMedia('(max-aspect-ratio: 1/1)').matches && document.querySelector('.board')]) if (block) orderWatch.observe(block);
     return () => {
       footerWatch.disconnect();
       orderWatch.disconnect();
