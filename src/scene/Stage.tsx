@@ -42,7 +42,16 @@ const Scene = ({ onReady }: { onReady: () => void }) => {
 const Stage = ({ paused, onReady }: { paused: boolean; onReady: () => void }) => {
   const [hidden, setHidden] = useState(document.hidden);
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, maxPixelRatio));
+  // Last resort on slow machines, once the resolution is already down to 1x.
+  const [plain, setPlain] = useState(false);
+  const drops = useRef(0);
   const focus = useRef<DepthOfFieldEffect>(null);
+
+  const decline = () => {
+    if (dpr > 1) setDpr(Math.max(1, dpr - 0.25));
+    // One bad stretch is often just shaders compiling, so it takes a few. Never in dev, where stills are shot.
+    else if (++drops.current >= 3 && !import.meta.env.DEV) setPlain(true);
+  };
 
   useEffect(() => {
     const update = () => setHidden(document.hidden);
@@ -60,7 +69,7 @@ const Stage = ({ paused, onReady }: { paused: boolean; onReady: () => void }) =>
       onCreated={({ gl }) => gl.setClearColor('#5c6b3a')}
       aria-hidden="true"
     >
-      <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} />
+      <PerformanceMonitor onDecline={decline} />
       <Rig focus={focus} />
       <Suspense fallback={null}>
         <Scene
@@ -70,9 +79,9 @@ const Stage = ({ paused, onReady }: { paused: boolean; onReady: () => void }) =>
           }}
         />
         {quality === 'high' && (
-          <EffectComposer multisampling={dpr < 1.5 ? 4 : 0}>
-            <N8AO aoRadius={1.6} distanceFalloff={1} intensity={2.6} quality="medium" halfRes color="#1a0b05" />
-            <DepthOfField ref={focus} worldFocusDistance={40} worldFocusRange={14} bokehScale={4} resolutionScale={0.5} />
+          <EffectComposer multisampling={window.devicePixelRatio < 1.5 ? 4 : 0}>
+            <>{!plain && <N8AO aoRadius={1.6} distanceFalloff={1} intensity={2.6} quality="medium" halfRes color="#1a0b05" />}</>
+            <>{!plain && <DepthOfField ref={focus} worldFocusDistance={40} worldFocusRange={14} bokehScale={4} resolutionScale={0.5} />}</>
             <Bloom mipmapBlur luminanceThreshold={1.1} luminanceSmoothing={0.3} intensity={0.35} />
             <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
             <Vignette offset={0.28} darkness={0.42} />

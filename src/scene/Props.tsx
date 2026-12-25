@@ -62,7 +62,7 @@ const Sack = ({ beans }: { beans: THREE.Material }) => {
       vertex: { uv_vertex: `vInk = uv;` },
       fragmentHead: `uniform sampler2D uLabel; varying vec2 vInk;`,
       fragment: {
-        map_fragment: `vec2 q = vec2((.42 - vInk.x) / .34, (vInk.y - .26) / .33);
+        map_fragment: `vec2 q = vec2((.42 - vInk.x) / .34, (vInk.y - .35) / .27);
           float stamp = q.x > 0. && q.x < 1. && q.y > 0. && q.y < 1. ? texture2D(uLabel, q).r : 0.;
           diffuseColor.rgb *= vec3(1., 1.03, 1.12);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.20, .19, .11), stamp * smoothstep(.05, .32, diffuseColor.r) * .95);`,
@@ -71,14 +71,14 @@ const Sack = ({ beans }: { beans: THREE.Material }) => {
   }, [map, normalMap, label]);
   const place = useCallback((i: number, random: () => number) => {
     const angle = i * 2.39996;
-    const r = 8.7 * Math.sqrt((i + 0.5) / 330);
-    return new THREE.Vector3(Math.cos(angle) * r + (random() - 0.5) * 0.4, 10.4 + 1.5 * (1 - (r / 9) ** 2) + (random() - 0.5) * 0.4, Math.sin(angle) * r + (random() - 0.5) * 0.4);
+    const r = 8.2 * Math.sqrt((i + 0.5) / 330);
+    return new THREE.Vector3(Math.cos(angle) * r + (random() - 0.5) * 0.4, 14.2 + 1.5 * (1 - (r / 9) ** 2) + (random() - 0.5) * 0.4, Math.sin(angle) * r + (random() - 0.5) * 0.4);
   }, []);
   return (
     <group position={[-37, 0, -25]} rotation={[0, 0.55, 0]}>
-      <mesh geometry={geometry} material={material} castShadow receiveShadow />
-      <mesh position={[0, 10.1, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <circleGeometry args={[9.6, 40]} />
+      <mesh geometry={geometry} material={material} scale={[0.94, 1.34, 0.94]} castShadow receiveShadow />
+      <mesh position={[0, 13.9, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[9, 40]} />
         <meshStandardMaterial color="#26261a" roughness={1} />
       </mesh>
       <StillBeans material={beans} count={330} roast={0.03} seed={12} place={place} tumble={1.1} />

@@ -189,7 +189,9 @@ export const StillBeans = ({ material, count, roast, seed, place, tumble = 1 }: 
       euler.set(flip + (random() - 0.5) * tumble, random() * 6.283, (random() - 0.5) * tumble);
       ref.current?.setMatrixAt(i, m.compose(p, qa.setFromEuler(euler), s.setScalar(0.92 + random() * 0.2)));
     }
-    if (ref.current) ref.current.instanceMatrix.needsUpdate = true;
+    if (!ref.current) return;
+    ref.current.instanceMatrix.needsUpdate = true;
+    ref.current.computeBoundingSphere();
   }, [count, place, seed, tumble]);
-  return <instancedMesh ref={ref} args={[geometry, material, count]} castShadow receiveShadow frustumCulled={false} />;
+  return <instancedMesh ref={ref} args={[geometry, material, count]} castShadow receiveShadow />;
 };
