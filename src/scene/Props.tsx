@@ -50,8 +50,8 @@ const PaperBag = () => {
 
 const Sack = ({ beans }: { beans: THREE.Material }) => {
   const geometry = useGeometry(propsUrl, 'sack');
-  const map = useMap('burlap_diff', { srgb: true, repeat: [7, 4] });
-  const normalMap = useMap('burlap_nor', { repeat: [7, 4] });
+  const map = useMap('burlap_diff', { srgb: true, repeat: [11, 6] });
+  const normalMap = useMap('burlap_nor', { repeat: [11, 6] });
   const label = useMap('label_sack', { clamp: true, baked: true });
   const material = useMemo(() => {
     const m = new THREE.MeshPhysicalMaterial({ map, normalMap, roughness: 0.95, sheen: 0.4, sheenRoughness: 0.6, sheenColor: new THREE.Color('#c9a878'), side: THREE.DoubleSide });
@@ -64,6 +64,7 @@ const Sack = ({ beans }: { beans: THREE.Material }) => {
       fragment: {
         map_fragment: `vec2 q = vec2((.42 - vInk.x) / .34, (vInk.y - .26) / .33);
           float stamp = q.x > 0. && q.x < 1. && q.y > 0. && q.y < 1. ? texture2D(uLabel, q).r : 0.;
+          diffuseColor.rgb *= vec3(1., 1.03, 1.12);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.20, .19, .11), stamp * smoothstep(.05, .32, diffuseColor.r) * .95);`,
       },
     });
@@ -74,7 +75,7 @@ const Sack = ({ beans }: { beans: THREE.Material }) => {
     return new THREE.Vector3(Math.cos(angle) * r + (random() - 0.5) * 0.4, 10.4 + 1.5 * (1 - (r / 9) ** 2) + (random() - 0.5) * 0.4, Math.sin(angle) * r + (random() - 0.5) * 0.4);
   }, []);
   return (
-    <group position={[-25, 0, -19]} rotation={[0, 0.55, 0]}>
+    <group position={[-37, 0, -25]} rotation={[0, 0.55, 0]}>
       <mesh geometry={geometry} material={material} castShadow receiveShadow />
       <mesh position={[0, 10.1, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[9.6, 40]} />

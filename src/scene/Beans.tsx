@@ -72,8 +72,8 @@ export const useBeanMaterial = () => {
         vec3 roastRamp(float t){
           vec3 c = s2l(vec3(.55,.585,.42));
           c = mix(c, s2l(vec3(.72,.59,.34)), smoothstep(.06,.27,t));
-          c = mix(c, s2l(vec3(.49,.345,.225)), smoothstep(.26,.44,t));
-          c = mix(c, s2l(vec3(.385,.245,.155)), smoothstep(.43,.62,t));
+          c = mix(c, s2l(vec3(.43,.315,.215)), smoothstep(.26,.44,t));
+          c = mix(c, s2l(vec3(.34,.222,.145)), smoothstep(.43,.62,t));
           c = mix(c, s2l(vec3(.30,.165,.095)), smoothstep(.62,.84,t));
           return mix(c, s2l(vec3(.235,.135,.088)), smoothstep(.86,1.,t)); }`,
       fragment: {

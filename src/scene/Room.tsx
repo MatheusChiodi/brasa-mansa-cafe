@@ -79,7 +79,7 @@ export const Light = () => {
 };
 
 const wallStops: [number, string][] = [
-  [0, '#66763f'], [1.04, '#66763f'], [1.27, '#a9802c'], [1.5, '#c9531f'], [1.76, '#48200f'], [2.55, '#34170d'], [3.75, '#34170d'],
+  [0, '#5a6936'], [1.04, '#5a6936'], [1.27, '#a9802c'], [1.5, '#c9531f'], [1.76, '#48200f'], [2.55, '#34170d'], [3.75, '#34170d'],
   [4.2, '#c45320'], [4.8, '#c45320'], [5.08, '#5a6a38'], [5.95, '#5a6a38'], [6.3, '#cdb692'],
 ];
 const stops = wallStops.map(([at, color]) => ({ at, color: new THREE.Color(color) }));
@@ -118,7 +118,7 @@ export const Wall = () => {
   }, [map, normalMap]);
   useFrame(() => {
     wallColor(journey.value, material.color);
-    patch.current.value = 0.55 - 0.45 * ramp(1.2, 1.7) * (1 - ramp(4.6, 5.2));
+    patch.current.value = 0.24 - 0.14 * ramp(1.2, 1.7) + 0.4 * ramp(4.6, 5.3);
   });
   return (
     <mesh position={[14, 26, -74]} material={material}>
@@ -129,7 +129,7 @@ export const Wall = () => {
 
 /** x, z, radius, height of the things standing on the table; darkens the wood under them. */
 const contacts: [number, number, number, number][] = [
-  [-25, -19, 10.5, 1], [30, -2, 4.6, 0.9], [46, 4, 4.6, 0.9], [61, -8, 5.2, 1],
+  [-37, -25, 10.5, 1], [30, -2, 4.6, 0.9], [46, 4, 4.6, 0.9], [61, -8, 5.2, 1],
 ];
 
 export const Table = ({ spill }: { spill: Spill }) => {

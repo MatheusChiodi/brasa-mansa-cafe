@@ -20,11 +20,11 @@ const radiusAt = (y: number) => {
 const FULL = 4.95;
 const SPOUT = 9.3;
 
-export const useStoneware = () =>
+/** Speckled glaze; `dipped` leaves the foot of the cup in raw clay. */
+export const useStoneware = (dipped = false) =>
   useMemo(
     () =>
-      patchMaterial(new THREE.MeshPhysicalMaterial({ roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.12 }), 'stoneware', {
-        uniforms: { uCoffee: { value: new THREE.Color('#3b1a10') } },
+      patchMaterial(new THREE.MeshPhysicalMaterial({ roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.12 }), `stoneware-${dipped}`, {
         vertexHead: `varying vec3 vObj;`,
         vertex: { begin_vertex: `vObj = position;` },
         fragmentHead: `varying vec3 vObj; float bare; ${noiseGlsl}`,
@@ -37,14 +37,14 @@ export const useStoneware = () =>
             float rim = smoothstep(6.02, 6.2, vObj.y) + smoothstep(6.75, 7.05, length(vObj.xz));
             glaze = mix(glaze, vec3(.33,.155,.07), clamp(rim, 0., 1.) * (.35 + .5 * noise3(vObj * vec3(3.,1.,3.))));
             float line = 1.0 + .14 * sin(atan(vObj.z, vObj.x) * 2.) + .10 * noise3(vObj * 1.4);
-            bare = length(vObj.xz) < 6. && vObj.y < 6.5 ? smoothstep(line + .03, line - .05, vObj.y) * step(1.9, length(vObj.xz) + step(vObj.y, .6)) : 0.;
+            bare = ${dipped ? 'smoothstep(line + .03, line - .05, vObj.y) * step(1.9, length(vObj.xz) + step(vObj.y, .6))' : 'smoothstep(.32, .22, vObj.y)'};
             vec3 clay = vec3(.30,.135,.065) * (.75 + .5 * noise3(vObj * 9.));
             diffuseColor.rgb = mix(glaze, clay, bare);`,
           roughnessmap_fragment: `roughnessFactor = mix(.26 + .14 * n, .88, bare);`,
           lights_physical_fragment: `material.clearcoat *= 1. - bare;`,
         },
       }),
-    []
+    [dipped]
   );
 
 const liquid = { uFoam: { value: 0 }, uTime: { value: 0 }, uHit: { value: 0 }, uStart: { value: 0 }, uEnd: { value: 0 }, uFall: { value: 1 } };
@@ -84,7 +84,7 @@ const Liquid = () => {
           roughnessmap_fragment: `roughnessFactor = mix(.05, .36, foam);`,
           normal_fragment_maps: /* glsl */ `
             float e = .004; vec2 q = flow; float h0 = height(q);
-            vec2 grad = vec2(height(q + vec2(e, 0.)) - h0, height(q + vec2(0., e)) - h0) * foam * .55;
+            vec2 grad = vec2(height(q + vec2(e, 0.)) - h0, height(q + vec2(0., e)) - h0) * foam * .26;
             float w0 = ring(at, vec2(0., .39)) + ring(at, vec2(0., -.39));
             grad += vec2(ring(at + vec2(e, 0.), vec2(0., .39)) + ring(at + vec2(e, 0.), vec2(0., -.39)) - w0, ring(at + vec2(0., e), vec2(0., .39)) + ring(at + vec2(0., e), vec2(0., -.39)) - w0) * .55 * uHit;
             normal = normalize(normal + (viewMatrix * vec4(-grad.x, 0., grad.y, 0.)).xyz);`,
@@ -181,7 +181,7 @@ const Steam = () => {
     const mesh = ref.current;
     if (!mesh) return;
     material.uniforms.uTime.value += Math.min(delta, 0.05);
-    material.uniforms.uAmount.value = 0.34 * ramp(0.25, 0.9, beats.pour()) * (1 - ramp(5.2, 5.8));
+    material.uniforms.uAmount.value = 0.34 * ramp(0.6, 1, beats.pour()) * (1 - ramp(5.2, 5.8));
     mesh.visible = material.uniforms.uAmount.value > 0.001;
     mesh.rotation.y = Math.atan2(camera.position.x - mesh.position.x, camera.position.z - mesh.position.z);
   });
@@ -194,6 +194,7 @@ const Steam = () => {
 
 export const Cup = () => {
   const stoneware = useStoneware();
+  const dipped = useStoneware(true);
   const cup = useGeometry(propsUrl, 'cup');
   const saucer = useGeometry(propsUrl, 'saucer');
   const metal = useGeometry(propsUrl, 'metal');
@@ -243,7 +244,7 @@ export const Cup = () => {
     <>
       <group position={[CUP[0], 0, CUP[2]]}>
         <mesh geometry={saucer} material={stoneware} castShadow receiveShadow />
-        <mesh geometry={cup} material={stoneware} position={[0, 0.55, 0]} rotation={[0, -0.55, 0]} castShadow receiveShadow />
+        <mesh geometry={cup} material={dipped} position={[0, 0.55, 0]} rotation={[0, -0.55, 0]} castShadow receiveShadow />
         <mesh geometry={spoon} material={brushed} position={[-0.6, 1.12, 5.3]} rotation={[0.05, 0.16, -0.02]} scale={0.86} castShadow receiveShadow />
         <group position={[0, 0.55, 0]}>
           <Liquid />

@@ -87,10 +87,10 @@ def wood():
 
 def plaster():
     n = 1024
-    h = noise(n, 1, 1, 2.6) * 0.8 + noise(n, 3, 60) * 0.10 + noise(n, 1.1, 1.1) * 0.10
+    h = noise(n, 1, 1, 2.6) * 0.8 + noise(n, 14, 60) * 0.05 + noise(n, 1.1, 1.1) * 0.10
     pits = smooth(2.5, 3.3, noise(n, 2.2, 2.2))
     save("plaster_nor", normal_map(h - pits * 1.2, 0.9))
-    save("plaster_tone", 0.5 + 0.13 * noise(n, 1, 1, 2.2) + 0.03 * noise(n, 2, 30) - pits * 0.12)
+    save("plaster_tone", 0.5 + 0.13 * noise(n, 1, 1, 2.2) + 0.02 * noise(n, 9, 30) - pits * 0.12)
 
 
 def grounds():

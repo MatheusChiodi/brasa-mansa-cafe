@@ -70,7 +70,7 @@ const Stage = ({ paused, onReady }: { paused: boolean; onReady: () => void }) =>
           }}
         />
         {quality === 'high' && (
-          <EffectComposer multisampling={0}>
+          <EffectComposer multisampling={dpr < 1.5 ? 4 : 0}>
             <N8AO aoRadius={1.6} distanceFalloff={1} intensity={2.6} quality="medium" halfRes color="#1a0b05" />
             <DepthOfField ref={focus} worldFocusDistance={40} worldFocusRange={14} bokehScale={4} resolutionScale={0.5} />
             <Bloom mipmapBlur luminanceThreshold={1.1} luminanceSmoothing={0.3} intensity={0.35} />
